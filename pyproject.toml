@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blemcp"
+version = "0.1.0"
+description = "Blender MCP bridge — run arbitrary Python in a live Blender session from any MCP client"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.0"]
+
+[project.scripts]
+blemcp = "blemcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/blemcp"]
